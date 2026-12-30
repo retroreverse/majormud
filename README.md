@@ -11,7 +11,7 @@ Unified MajorBBS / Worldgroup source repository (DOS + NT + support utilities).
 | **Version(s)** | 1.11p (WG2 DOS & WG3 NT) |
 | **DOS Platform** | Yes (BC++ 4.5 NE16) |
 | **NT Platform** | Yes (BC++ 5.0 PE32) |
-| **DOS Byte-Exact** | Whole-DLL Exact (+ `WCCMMUTL.EXE`) |
+| **DOS Byte-Exact** | Whole-DLL Exact (`cmp -s` exit 0, 927,381 B, SHA-256 `e3085336...`, live-verified from unified `src/`) (+ `WCCMMUTL.EXE`) |
 | **NT Byte-Exact** | Whole-DLL Exact (`WCCMMUD.DLL` + `WCCMMPLS.DLL` + 5/6 utils) |
 | **Humanization** | Full |
 | **Source Unification** | Unified `src/` with `#ifdef GCWINNT` (51 merged files from `WCCMMUD-1.11p-source.zip` + `majormud-nt`, 0 DOS-only, 1 NT-only) + `utils/majormud-utils/` |
