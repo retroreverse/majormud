@@ -32,7 +32,11 @@ Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `
 
 > Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
 
-- **DOS→NT uppercase type macros / search-and-replace artifacts:** Uses `CHAR, INT, LONG, SHORT, UCHAR, UINT, ULONG, USHORT` (often from lazy DOS 16-bit `int`/`long` → NT Win32 search-and-replace porting).
+- **Obsidian DOS vs. NT Audit Findings (P0/P1/P2):**
+  - **P0 (Shared `S1`):** `mud_agent_write` known client input-length defect in both editions.
+  - **P1 (NT `N1`/`N2`):** `LJNUPDT.C` hardcodes `#define TEXTOVERHEAD 23` (2 bytes too few on NT/x64 where `offsetof(textblk, text) == 24`); NT update omits 819 text bytes across 110 blocks.
+  - **P1 (DOS `F-1`, fixed in NT):** `unsigned mr - 50 > 0` underflows for MR < 50 on 16-bit DOS, giving low-MR players 50% *less* armor-spell damage instead of bonus damage.
+  - **P2 (`printmap`):** NT clips sysop map grid from DOS `18×8` down to `8×15`.
 - **Preserved original bugs / `(sic)` quirks:**
   - `LJNMISC2.C`: /* (sic) added when a subtraction in */
   - `LJNMISC2.C`: /* subtract it; (sic) below zero 250 is added, not 256 */
