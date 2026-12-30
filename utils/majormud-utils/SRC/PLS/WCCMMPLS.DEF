@@ -1,0 +1,24 @@
+; WCCMMPLS.DLL for Worldgroup 3 (Windows NT)
+LIBRARY WCCMMPLS
+EXPORTS
+     _init__wccmmpls                          @1
+     _reload__wccmmpls                        @2
+     _ljnmmpls_sttrou                         @3
+     _ljnmmpls_injrou                         @4
+     _ljnmmpls_stsrou                         @5
+     _plus_menu_display                       @6
+     _plus_menu_command                       @7
+     _plus_user_description                   @8
+     _reload_ini_settings                     @9
+     _majormud_plus_globals                   @10
+     _begin_listing_outstanding_descriptions  @11
+     _charge_user_to_buy_life                 @12
+     _add_life_to_user                        @13
+IMPORTS
+     WCCMMUD._register_mud_addon
+     WCCMMUD._retrieve_public_userinfo
+     WCCMMUD._retrieve_public_usrnum_userinfo
+     WCCMMUD._addon_adding_life_to_user
+     WCCMMUD._majormud_send_mail
+     WCCMMUD._addon_adjust_user_wealth
+     WCCMMUD._get_mud_ini_value

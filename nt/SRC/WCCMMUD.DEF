@@ -1,0 +1,13 @@
+; WCCMMUD.DLL for Worldgroup 3 (Windows NT).  The eight routines that other
+; modules import by number are numbered here; every other exported function is
+; declared EXPORT in the sources and gets the next number in link order.
+LIBRARY WCCMMUD
+EXPORTS
+     _init__wccmmud                    @1
+     _register_mud_addon               @2
+     _retrieve_public_userinfo         @3
+     _retrieve_public_usrnum_userinfo  @4
+     _addon_adding_life_to_user        @5
+     _majormud_send_mail               @6
+     _MMLog                            @7
+     _get_mud_ini_value                @8
