@@ -704,14 +704,9 @@ edit_mud_ini(void)                 /* edit WCCMMUD.INI in the BBS editor   */
      send_screen_start_code(usrnum);
      inifp=fopen(INIFILE,FOPRA);
      if (inifp != NULL) {
-          /* read as much of the file as fits, always NUL-terminated */
+          /* Fix Obsidian S2 (P1): reserve 1 byte for NUL terminator in VDA */
           setmem(vdaptr,vdasiz,0);
-          nread=fread(vdaptr,1,vdasiz,inifp);
-          /*
-          (sic) When the file fills the whole area, nread is vdasiz and
-          this writes one zero byte just past the user's volatile data
-          area (the line after it then ends the text one byte earlier).
-          */
+          nread=fread(vdaptr,1,vdasiz-1,inifp);
           vdaptr[nread]='\0';
           vdaptr[vdasiz-1]='\0';
           fclose(inifp);

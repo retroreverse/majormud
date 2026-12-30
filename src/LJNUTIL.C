@@ -1781,8 +1781,8 @@ char verbose)                      /*   1 = tell the player                */
      unsigned long newtot;         /* gang experience after adding         */
      unsigned long billion;        /* 1,000,000,000: unit of expbil        */
      char stop;                    /* 1 = he may not earn experience       */
-     struct bigexp *demo;          /* demo version: exp for level 4        */
-     struct bigexp *need;          /* exp for the level he may reach       */
+     struct bigexp *demo=NULL;     /* demo version: exp for level 4        */
+     struct bigexp *need=NULL;     /* exp for the level he may reach       */
 #ifndef GCWINNT
 
 #endif
@@ -2018,12 +2018,10 @@ char verbose)                      /*   1 = tell the player                */
           tell_user(usrnum);
 #endif
      }
-     /*
-     (sic) 'need' is freed even when new_calc_exp_needed() was never
-     called (no class or race record, or an amount of 0 or less): galfree()
-     then gets an uninitialised pointer.
-     */
-     galfree(need);
+     /* Fix Obsidian S11 (P1): only free 'need' if it was allocated */
+     if (need != NULL) {
+          galfree(need);
+     }
 }
 
 /*
@@ -8159,12 +8157,8 @@ long amount)                       /*   amount in copper                   */
      setmbk(mudmb);
      if (bkb != NULL && haskey(loankey)) {
           borrowed=amount;
-          /* does he have the credits (only amount, see above)? */
-#ifdef GCWINNT
-          if (otstcrd(usrnum,borrowed,1)) {
-#else
-          if (otstcrd(usrnum,amount,1)) {
-#endif
+          /* Fix Obsidian S15 (P1): precheck full collateral (amount * loancrdrate) */
+          if (otstcrd(usrnum,borrowed*loancrdrate,1)) {
                /* take the collateral: real credits, as much as he has */
                odedcrd(usrnum,borrowed*loancrdrate,1,1);
                prf("Your account has been charged %s credits as "

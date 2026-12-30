@@ -2313,21 +2313,19 @@ int cmd)                           /*   command code (CMD_UNSTOCK, unused) */
                          for (i=0 ; i < GANGSLOTS ; i++) {
                               itemno=shp->items[i];
                               while (shp->qty[i] > 0) {
-                                   shp->qty[i]--;
-                                   /*
-                                   (sic) The result is compared with -1
-                                   (no free slot on the floor), but
-                                   nothing is done about it: when the
-                                   floor is full the copy is lost.
-                                   */
+                                   /* Fix Obsidian S10 (P1): keep remaining stock if floor is full */
                                    if (add_item_to_room(rm->roomnum,
                                                         rm->mapnum,itemno,
                                                         0,1) == -1) {
+                                        break;
                                    }
+                                   shp->qty[i]--;
                                    emptied=1;
                               }
-                              shp->items[i]=0;
-                              shp->regentime[i]=0;
+                              if (shp->qty[i] == 0) {
+                                   shp->items[i]=0;
+                                   shp->regentime[i]=0;
+                              }
                          }
                          if (emptied) {
                               /* tell the player and everyone in the room */

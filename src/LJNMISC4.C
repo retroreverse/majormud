@@ -240,7 +240,7 @@ void *value)                       /*   the value written                  */
           dpkstg=cnvs2d(dpknam);
 #ifdef GCWINNT
           /* a line typed at a client/server terminal window */
-          if (bbsvernum == 2 && sameas(dpkstg,"sau:vterm") && length > 0) {
+          if (bbsvernum == 2 && sameas(dpkstg,"sau:vterm") && length > 0 && length < INPSIZ) {
                b2ccpy(input,value,length+1);
                parsin();
                ljngame_sttrou();
@@ -265,18 +265,8 @@ void *value)                       /*   the value written                  */
                return;
           }
           /* a game command typed in the client: run it like typed input */
-          if (sameas(dpkstg,"sau:gencmnd") && length > 0) {
-               /*
-               (sic) length comes from the client and is not checked
-               against the size of the kernel's input[] buffer (INPSIZ,
-               256 bytes).  A value of 256 bytes or more would overrun
-               input[] and the kernel data after it, unless the client/
-               server layer limits the length before calling the agent
-               (not known).  The SDK's own agents test the length first
-               (CSREGIS.C: "length > 0 && length < maxlen"); bounding the
-               copy to INPSIZ would remove the defect.  Kept as in the
-               original for byte identity.
-               */
+          if (sameas(dpkstg,"sau:gencmnd") && length > 0 && length < INPSIZ) {
+               /* Fix Obsidian S1 (P0): bound client input copy to INPSIZ */
                b2ccpy(input,value,length+1);    /* the text, as a C string */
                parsin();                /* split it into margc/margv words */
                execute_input(0);              /* run it as typed input (0) */
