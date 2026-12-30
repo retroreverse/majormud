@@ -45,3 +45,10 @@ Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `
   - `LJNABIL.C`: /* Tells whether anything gives an active monster an ability: the spells cast on it, its known-monster record (looked up here when known is 
   - `LJNABIL.C`: /* (sic) reads mon before monnum is looked at (see above) */
 
+
+## Release Notes (Patched / Dual-Platform)
+
+See [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) for the full sysop changelog, bug fixes, and DOS/NT design choices.
+- **NT Text Update Record Overhead (`N1`/`N2`):** Fixed hardcoded `#define TEXTOVERHEAD 23` in `src/LJNUPDT.C` to `25` on NT (`#ifdef GCWINNT`) vs `23` on DOS, preventing 2-byte-short text block allocations during NT release updates.
+- **DOS Magic Resistance Underflow (`F-1`):** Cast `plr->mr - 50` to signed `(int)` in `src/LJNMONST.C` so 16-bit DOS no longer underflows unsigned `mr < 50`, fixing the bug where low-MR players took 50% *less* armor damage instead of bonus damage.
+- **Unified DOS + NT Codebase:** Both MajorBBS/WG2 DOS (`WCCMMUD.DLL`, 927,381 B baseline) and WG 3.x NT (`WCCMMUD.DLL`, 643,072 B baseline) now build from one unified `#ifdef GCWINNT` `src/` tree.
