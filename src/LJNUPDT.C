@@ -100,7 +100,11 @@ means "" and nothing else: userkey is empty after it.
                                    /*   LJNEXITS)                          */
 #define NITEMLIST     10           /* entries in an item's class, race and */
                                    /*   negated-spell lists                */
-#define TEXTOVERHEAD  23           /* WCCTEXT record bytes besides the     */
+#ifdef GCWINNT
+#define TEXTOVERHEAD  25           /* NT WCCTEXT record overhead (+2 pad)  */
+#else
+#define TEXTOVERHEAD  23           /* DOS WCCTEXT record overhead          */
+#endif
                                    /*   text: 22-byte header + closing NUL */
 #define UPDSPEED_ALL  5            /* UPDATE_SPEED 5 = whole update at     */
                                    /*   startup, all in one go             */

@@ -3385,8 +3385,8 @@ int level)                         /*   cast level                         */
                                         below, which then only applies
                                         at exactly 50 or 51 MR.
                                         */
-                                        if (plr->mr-50 > 0) {
-                                             dmg=(plr->mr-50)/2;
+                                        if ((int)plr->mr - 50 > 0) {
+                                             dmg=((int)plr->mr - 50)/2;
                                         }
                                         if (dmg > 50) {
                                              dmg=50;
@@ -4820,8 +4820,8 @@ slots:
                               }
                          }
                          else {
-                              if (plr->mr-50 > 0) {
-                                   pct=(plr->mr-50)/2;
+                              if ((int)plr->mr - 50 > 0) {
+                                   pct=((int)plr->mr - 50)/2;
                               }
                               if (pct > 50) {
                                    pct=50;
@@ -5587,8 +5587,8 @@ slots:
                                         }
                                    }
                                    else {
-                                        if (plr->mr-50 > 0) {
-                                             pct=(plr->mr-50)/2;
+                                        if ((int)plr->mr - 50 > 0) {
+                                             pct=((int)plr->mr - 50)/2;
                                         }
                                         if (pct > 50) {
                                              pct=50;
