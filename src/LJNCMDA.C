@@ -6165,7 +6165,7 @@ int cmd)                           /*   command code (not used)            */
                /* the name is everything after CREATE GANG */
                rstrin();
                if (strlen(margv[2]) > GANGNAMELEN) {
-                    prf("The name you have chosen is too LONG: %s\r",
+                    prf("The name you have chosen is too long: %s\r",
                         margv[2]);
                     tell_user(usrnum);
 #ifndef GCWINNT

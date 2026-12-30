@@ -17,3 +17,4 @@
 2. Unzip the matching release package (`*-dos.zip` for MajorBBS 6.2 / Worldgroup 2 DOS, or `*-nt.zip` for Worldgroup 3.x NT) into your BBS server directory.
 3. Run `CNF` / Worldgroup Configuration to verify module options and restart the BBS.
 4. To reproduce the original unmodified shipping binary, check out the frozen `byte-exact` tag/branch in this Git repository.
+- **Uppercase `LONG`/`CHAR` String-Literal Corruptions:** Fixed `"too LONG"` (`LJNCMDA.C`, `LJNCMDB.C`), `"Life for this CHAR"` (`LJNDISP.C`), and `"After a LONG thought, you take your own life"` (`LJNMISC5.C`) back to proper lowercase (`"long"` / `"char"`).

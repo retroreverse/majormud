@@ -2907,7 +2907,7 @@ int cmd)                           /*   command code (CMD_SYSOP, unused)   */
                               */
                               if (margc == 6 && sameto(margv[4],"name")) {
                                    if (strlen(margv[5]) > 10) {
-                                        prf("That name is too LONG.\r");
+                                        prf("That name is too long.\r");
                                         tell_user(usrnum);
                                    }
                                    else if (find_user_name(margv[5])

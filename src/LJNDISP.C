@@ -5388,7 +5388,7 @@ int usernum)                       /*   channel of the character to show   */
      time counter, which runs at two counts a minute *(inferred from the
      halving)*.
      */
-     prf("Life for this CHAR  %s minutes\r",
+     prf("Life for this char  %s minutes\r",
          spr("%lu",plr->sesstime/2+plr->lifemins));
      prf("Display Mode:       %s\r",plr->verbose ? "Verbose" : "Brief");
 

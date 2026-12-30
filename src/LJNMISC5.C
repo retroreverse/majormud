@@ -795,7 +795,7 @@ int unum)                          /*   channel of the player              */
 #endif
           }
 #ifdef GCWINNT
-          prf("\rAfter a LONG thought, you take your own life\r");
+          prf("\rAfter a long thought, you take your own life\r");
           prf(ANSI_NORMAL);
           /* back to the main menu                                    */
           prf_menu(unum);
@@ -864,7 +864,7 @@ int unum)                          /*   channel of the player              */
                if (logdeaths == 1) {
                     mmlog("User %s has rerolled.\r\n",plr->firstname);
                }
-               prf("\rAfter a LONG thought, you take your own life\r");
+               prf("\rAfter a long thought, you take your own life\r");
                prf(ANSI_NORMAL);
                /* back to the main menu                                    */
                prf_menu(unum);
@@ -884,7 +884,7 @@ int unum)                          /*   channel of the player              */
           if (logdeaths == 1) {
                mmlog("User %s has committed suicide.\r\n",plr->firstname);
           }
-          prf("\rAfter a LONG thought, you take your own life.\r");
+          prf("\rAfter a long thought, you take your own life.\r");
           prf("You now have %d lives remaining.\r",plr->lives);
 #endif
           tell_user(unum);
@@ -903,7 +903,7 @@ int unum)                          /*   channel of the player              */
      if (logdeaths == 1) {
           MMLog("User %s has committed suicide.\r\n",plr->firstname);
      }
-     prf("\rAfter a LONG thought, you take your own life.\r");
+     prf("\rAfter a long thought, you take your own life.\r");
      prf("You now have %d lives remaining.\r",plr->lives);
      tell_user(unum);
      prf(ANSI_CLRLINE);
