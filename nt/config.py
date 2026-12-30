@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SRC, OBJ, OUT, REF = HERE / 'SRC', HERE / 'obj', HERE / 'out', HERE / 'ref'
+SRC, OBJ, OUT, REF = HERE.parent / 'src', HERE / 'obj', HERE / 'out', HERE / 'ref'
 PREFIX = HERE / '.wine'
 INC, LIB = HERE / 'vendor/inc', HERE / 'vendor/lib'
 DEDOS = Path(os.environ.get('DEDOS', Path.home().joinpath('agent/dedos')))

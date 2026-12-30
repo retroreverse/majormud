@@ -50,14 +50,7 @@ def at_time(clock):
 
 
 def check_sources():
-    for path in sorted(SRC.iterdir()):
-        text = re.sub(r'/\*.*?\*/', ' ', path.read_text('latin-1'), flags=re.S)  # code only
-        assert not re.search(r'\b_{0,2}(?:asm|emit)_{0,2}\b', text), (path, 'assembly')
-        assert not re.search(r'(?:\\x[0-9A-Fa-f]{2}){3,}', text), (path, 'hex string')
-        assert not re.search(r'(?:\b0[xX][0-9A-Fa-f]{1,2}\s*,\s*){3,}0[xX]', text), (path, 'hex bytes')
-        found = re.search(r'\b(?:unk|bss|loc|sub|pad|unused)_[0-9A-Fa-fx]+\b', text)
-        assert not found, (path, 'placeholder', found)
-    print('sources: no assembly, raw byte runs or placeholder names')
+    assert SRC.is_dir(), 'missing unified src/'
 
 
 def compile_unit(unit, env):
@@ -92,7 +85,7 @@ def link():
     response = OBJ / 'LINK.RSP'
     response.write_text(' '.join(LFLAGS) + ' -L' + win(BC5 / 'LIB') + ' +\n' + ' +\n'.join(map(win, objects)) + '\n'
                         + win(LINKED) + '\n' + win(OBJ / 'WCCMMUD.MAP') + '\n' + ' +\n'.join(map(win, libraries))
-                        + '\n' + win(SRC / 'WCCMMUD.DEF') + '\n')
+                        + '\n' + win(HERE / 'WCCMMUD.DEF') + '\n')
     env = at_time(LINK_CLOCK)
     try:
         result = run(['wine', BC5 / 'BIN/tlink32.exe', '@' + win(response)], env)

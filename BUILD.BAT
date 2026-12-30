@@ -9,6 +9,16 @@ rem   BUILD.BAT UTILS  - build support utilities only
 set TARGET=%1
 if "%TARGET%"=="" set TARGET=ALL
 
+if /i "%TARGET%"=="ALL" goto do_dos
+if /i "%TARGET%"=="DOS" goto do_dos
+goto check_nt
+:do_dos
+pushd dos
+call BUILD.BAT
+if errorlevel 1 (popd & exit /b 1)
+popd
+if /i "%TARGET%"=="DOS" goto end
+:check_nt
 if /i "%TARGET%"=="ALL" goto do_nt
 if /i "%TARGET%"=="NT" goto do_nt
 goto check_utils

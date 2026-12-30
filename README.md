@@ -14,12 +14,8 @@ Unified MajorBBS / Worldgroup source repository (DOS + NT + support utilities).
 | **DOS Byte-Exact** | Whole-DLL Exact (+ `WCCMMUTL.EXE`) |
 | **NT Byte-Exact** | Whole-DLL Exact (`WCCMMUD.DLL` + `WCCMMPLS.DLL` + 5/6 utils) |
 | **Humanization** | Full |
-| **Source Unification** | DOS (`dos/`, from Forgejo) + NT (`nt/`, local) + `utils/majormud-utils/` unified in one repo |
+| **Source Unification** | Unified `src/` with `#ifdef GCWINNT` (51 merged files from `WCCMMUD-1.11p-source.zip` + `majormud-nt`, 0 DOS-only, 1 NT-only) + `utils/majormud-utils/` |
 | **Support Utilities** | 6/7 offline utilities & NT `WCCMMPLS.DLL` in `utils/majormud-utils/` |
-
-## Follow-Up Sweep Notes
-
-- DOS (`SOURCE/MMUD`) and NT (`nt/src`) are both byte-exact & fully humanized; candidate for `#ifdef GCWINNT` source-level unification in sweep.
 
 ## Build & Verification
 
@@ -31,3 +27,17 @@ python3 build.py --target utils  # support utilities only
 ```
 
 Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
+
+## Known Original Bugs & DOS/NT Divergences (For Future Light-Patch Pass)
+
+> Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
+
+- **DOS→NT uppercase type macros / search-and-replace artifacts:** Uses `CHAR, INT, LONG, SHORT, UCHAR, UINT, ULONG, USHORT` (often from lazy DOS 16-bit `int`/`long` → NT Win32 search-and-replace porting).
+- **Preserved original bugs / `(sic)` quirks:**
+  - `LJNMISC2.C`: /* (sic) added when a subtraction in */
+  - `LJNMISC2.C`: /* subtract it; (sic) below zero 250 is added, not 256 */
+  - `LJNMISC2.C`: /* Add the digits of the add-on number to the code, again and again: the first digit goes to the first character, the next to the next one, 
+  - `LJNABIL.C`: /* (sic) The "slot is in use" test reads slot i (the index of the spell on the character) instead of slot j, so the spell's abilities are fo
+  - `LJNABIL.C`: /* Tells whether anything gives an active monster an ability: the spells cast on it, its known-monster record (looked up here when known is 
+  - `LJNABIL.C`: /* (sic) reads mon before monnum is looked at (see above) */
+

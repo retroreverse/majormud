@@ -1,0 +1,52 @@
+%PHARLAP%\bc4\lib\c0phdll  +
+ljnutil       +
+ljngame       +
+ljncmds       +
+ljnparse      +
+ljnbkgnd      +
+ljntable      +
+ljnmonst      +
+ljncombt      +
+ljnbuff       +
+ljnglobl      +
+ljndisp       +
+ljnabil       +
+ljnspell      +
+ljnuse        +
+ljnhelp       +
+ljnacmb       +
+ljnmap        +
+ljnmisc1      +
+ljnevil       +
+ljnexits      +
+ljnpend       +
+ljncmda       +
+ljnrstk       +
+ljnmisc2      +
+ljnupdt       +
+ljngang       +
+ljnacts       +
+ljncmdb       +
+ljnmult       +
+ljntell       +
+ljnmisc3      +
+ljnglob2      +
+ljnsupp       +
+ljnmisc4      +
+ljnspec       +
+ljnperm       +
+ljnbull       +
+ljnprmpt      +
+ljnmisc5      +
+ljnaddon      +
+ljnfind       +
+ljnforgt      +
+ljnlog        +
+ljnlog2       +
+ljnspdat      +
+ljnroomc      +
+ljntop
+..\wccmmud
+..\wccmmud /m
+gsblimp phapi galimp gmeimp /Twd /s /n
+..\wccmmud

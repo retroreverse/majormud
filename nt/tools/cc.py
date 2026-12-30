@@ -16,8 +16,8 @@ ENV = dict(os.environ, DISPLAY='', WAYLAND_DISPLAY='', WINEDEBUG='-all', WINEPRE
 def win(p): return 'Z:' + str(p).replace('/', '\\')
 def cc(unit, extra=(), out=None, src=None):
     out = out or HERE / 'obj' / f'{unit}.OBJ'; out.unlink(missing_ok=True)
-    r = subprocess.run(['wine', str(BC / 'BIN/bcc32.exe'), *FLAGS, *extra, '-I' + ';'.join(win(p) for p in (HERE / 'SRC', HERE / 'vendor/inc', BCINC)),
-                        '-o' + win(out), win(src or HERE / 'SRC' / f'{unit}.C')], env=ENV, stdin=subprocess.DEVNULL, capture_output=True, timeout=900, cwd=HERE / 'obj')
+    r = subprocess.run(['wine', str(BC / 'BIN/bcc32.exe'), *FLAGS, *extra, '-I' + ';'.join(win(p) for p in (HERE.parent / 'src', HERE / 'vendor/inc', BCINC)),
+                        '-o' + win(out), win(src or HERE.parent / 'src' / f'{unit}.C')], env=ENV, stdin=subprocess.DEVNULL, capture_output=True, timeout=900, cwd=HERE / 'obj')
     text = r.stdout.decode('latin-1').replace(win(HERE), '')
     return unit, out.exists(), [l.strip() for l in text.splitlines() if re.match(r'\s*(Error|Fatal|Warning)', l)] or ([] if out.exists() else [text[-500:]])
 def main():

@@ -13,101 +13,101 @@ if not exist obj mkdir obj
 if not exist out mkdir out
 
 echo Building NT target WCCMMUD.DLL using %BC5_DIR%\BIN\BCC32.EXE ...
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNABIL.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNABIL.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNABTXT.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNABTXT.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNACMB.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNACMB.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNACTS.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNACTS.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNADDON.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNADDON.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNBKGND.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNBKGND.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNBUFF.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNBUFF.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNBULL.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNBULL.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNCMDA.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNCMDA.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNCMDB.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNCMDB.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNCMDS.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNCMDS.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNCOMBT.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNCOMBT.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNDISP.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNDISP.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNEVIL.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNEVIL.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNEXITS.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNEXITS.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNFIND.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNFIND.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNFORGT.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNFORGT.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNGAME.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNGAME.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNGANG.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNGANG.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNGLOB2.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNGLOB2.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNGLOBL.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNGLOBL.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNHELP.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNHELP.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNLOG.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNLOG.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNLOG2.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNLOG2.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNMAP.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNMAP.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNMISC1.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNMISC1.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNMISC2.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNMISC2.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNMISC3.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNMISC3.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNMISC4.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNMISC4.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNMISC5.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNMISC5.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNMONST.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNMONST.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNMULT.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNMULT.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNPARSE.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNPARSE.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNPEND.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNPEND.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNPERM.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNPERM.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNPRMPT.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNPRMPT.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNROOMC.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNROOMC.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNRSTK.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNRSTK.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNSPDAT.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNSPDAT.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNSPEC.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNSPEC.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNSPELL.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNSPELL.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNSUPP.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNSUPP.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNTABLE.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNTABLE.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNTELL.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNTELL.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNTOP.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNTOP.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNUPDT.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNUPDT.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNUSE.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNUSE.C
 if errorlevel 1 goto fail
-%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -ISRC -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj SRC\LJNUTIL.C
+%BC5_DIR%\BIN\BCC32.EXE -c -w- -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Od -I..\src -I%WG_INC% -I%BC5_DIR%\INCLUDE -nobj ..\src\LJNUTIL.C
 if errorlevel 1 goto fail
 
 echo Generating TLINK32 response file obj\link32.rsp ...
@@ -160,7 +160,7 @@ echo obj\LJNTOP.obj + >> obj\link32.rsp
 echo obj\LJNUPDT.obj + >> obj\link32.rsp
 echo obj\LJNUSE.obj + >> obj\link32.rsp
 echo obj\LJNUTIL.obj + >> obj\link32.rsp
-echo , out\WCCMMUD.DLL, out\WCCMMUD.map, %WG_LIB%\wgserver.lib %WG_LIB%\galgsbl.lib %BC5_DIR%\LIB\import32.lib %BC5_DIR%\LIB\cw32mti.lib, SRC\WCCMMUD.DEF >> obj\link32.rsp
+echo , out\WCCMMUD.DLL, out\WCCMMUD.map, %WG_LIB%\wgserver.lib %WG_LIB%\galgsbl.lib %BC5_DIR%\LIB\import32.lib %BC5_DIR%\LIB\cw32mti.lib, WCCMMUD.DEF >> obj\link32.rsp
 %BC5_DIR%\BIN\TLINK32.EXE @obj\link32.rsp
 if errorlevel 1 goto fail
 echo SUCCESS: Built out\WCCMMUD.DLL
