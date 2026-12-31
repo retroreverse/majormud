@@ -28,11 +28,11 @@ python3 build.py --target utils  # support utilities only
 
 Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
 
-## Known Original Bugs & DOS/NT Divergences (For Future Light-Patch Pass)
+## Historical Bugs & DOS/NT Notes
 
-> Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
+> Original quirks are preserved on the `byte-exact` tag; all applied fixes are listed under **Release Notes** below.
 
-- **Obsidian DOS vs. NT Audit Findings (P0/P1/P2):**
+- **DOS vs. NT Audit Notes:**
   - **P0 (Shared `S1`):** `mud_agent_write` known client input-length defect in both editions.
   - **P1 (NT `N1`/`N2`):** `LJNUPDT.C` hardcodes `#define TEXTOVERHEAD 23` (2 bytes too few on NT/x64 where `offsetof(textblk, text) == 24`); NT update omits 819 text bytes across 110 blocks.
   - **P1 (DOS `F-1`, fixed in NT):** `unsigned mr - 50 > 0` underflows for MR < 50 on 16-bit DOS, giving low-MR players 50% *less* armor-spell damage instead of bonus damage.
@@ -45,7 +45,6 @@ Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `
   - `LJNABIL.C`: /* Tells whether anything gives an active monster an ability: the spells cast on it, its known-monster record (looked up here when known is 
   - `LJNABIL.C`: /* (sic) reads mon before monnum is looked at (see above) */
 
-
 ## Release Notes (Patched / Dual-Platform)
 
 See [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) for the full sysop changelog, bug fixes, and DOS/NT design choices.
@@ -53,11 +52,11 @@ See [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) for the full sysop changelog, bug f
 - **DOS Magic Resistance Underflow (`F-1`):** Cast `plr->mr - 50` to signed `(int)` in `src/LJNMONST.C` so 16-bit DOS no longer underflows unsigned `mr < 50`, fixing the bug where low-MR players took 50% *less* armor damage instead of bonus damage.
 - **Unified DOS + NT Codebase:** Both MajorBBS/WG2 DOS (`WCCMMUD.DLL`, 927,381 B baseline) and WG 3.x NT (`WCCMMUD.DLL`, 643,072 B baseline) now build from one unified `#ifdef GCWINNT` `src/` tree.
 - **Uppercase `LONG`/`CHAR` String-Literal Corruptions:** Fixed `"too LONG"` (`LJNCMDA.C`, `LJNCMDB.C`), `"Life for this CHAR"` (`LJNDISP.C`), and `"After a LONG thought, you take your own life"` (`LJNMISC5.C`) back to proper lowercase (`"long"` / `"char"`).
-- **Obsidian `S1` (P0, `LJNMISC4.C`):** Bounded `mud_agent_write()` client command copies (`sau:gencmnd` / `sau:vterm`) to `length < INPSIZ` to prevent kernel `input[]` buffer overrun.
-- **Obsidian `S2` (P1, `LJNLOG.C`):** Reserved 1 byte for the NUL terminator (`vdasiz - 1`) in `edit_mud_ini()`.
-- **Obsidian `S10` (P1, `LJNCMDA.C`):** Fixed `cmd_unstock()` so gang shop stock is only decremented when `add_item_to_room()` succeeds.
-- **Obsidian `S11` (P1, `LJNUTIL.C`):** Initialized `need = NULL` and guarded `galfree(need)` in `add_experience()`.
-- **Obsidian `S15` (P1, `LJNUTIL.C`):** Fixed `borrow_gold()` to precheck `borrowed * loancrdrate` credits before deducting collateral.
+- **`S1` (P0, `LJNMISC4.C`):** Bounded `mud_agent_write()` client command copies (`sau:gencmnd` / `sau:vterm`) to `length < INPSIZ` to prevent kernel `input[]` buffer overrun.
+- **`S2` (P1, `LJNLOG.C`):** Reserved 1 byte for the NUL terminator (`vdasiz - 1`) in `edit_mud_ini()`.
+- **`S10` (P1, `LJNCMDA.C`):** Fixed `cmd_unstock()` so gang shop stock is only decremented when `add_item_to_room()` succeeds.
+- **`S11` (P1, `LJNUTIL.C`):** Initialized `need = NULL` and guarded `galfree(need)` in `add_experience()`.
+- **`S15` (P1, `LJNUTIL.C`):** Fixed `borrow_gold()` to precheck `borrowed * loancrdrate` credits before deducting collateral.
 
 ## Preservation & Rights Disclaimer
 
