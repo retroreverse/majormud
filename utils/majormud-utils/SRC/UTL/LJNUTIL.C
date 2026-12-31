@@ -12,17 +12,17 @@
 #include "mudrecs.h"
 #include "wccmmutl.h"
 
-char *scnstk[9]={NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL};
-char *scnbuf=NULL;
+char *scnstk[9]={NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL}; /* Saved screen buffers in stack order. */
+char *scnbuf=NULL; /* Reserved screen buffer pointer. */
 int scndepth=0;                    /* screens on scnstk[]                  */
-char *edbuf1=NULL;
-char *edbuf2=NULL;
-char *edbuf3=NULL;
+char *edbuf1=NULL; /* Reserved first editor buffer pointer. */
+char *edbuf2=NULL; /* Reserved second editor buffer pointer. */
+char *edbuf3=NULL; /* Reserved third editor buffer pointer. */
 
 static struct item *curitm=NULL;   /* item record in memory                */
 static char spinpos=0;             /* position of the "propeller"          */
 
-static char filename[40];
+static char filename[40]; /* Editable filename retained for the caller. */
 static char *oldscn;               /* the screen at the start              */
 
 /* Save the current text screen before opening another view. */

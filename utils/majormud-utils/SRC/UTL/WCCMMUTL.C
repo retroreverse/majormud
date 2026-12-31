@@ -45,20 +45,20 @@ struct contest {                   /* where a contest places its runes     */
 };
 
 DFAFILE *racfile=NULL;             /* the data files                       */
-DFAFILE *clsfile=NULL;
-DFAFILE *usrfile=NULL;
-DFAFILE *mapfile=NULL;
-DFAFILE *shpfile=NULL;
-DFAFILE *itmfile=NULL;
-DFAFILE *ownfile=NULL;
-DFAFILE *splfile=NULL;
-DFAFILE *monfile=NULL;
-DFAFILE *actfile=NULL;
-DFAFILE *bnkfile=NULL;
-DFAFILE *msgfile=NULL;
-DFAFILE *gngfile=NULL;
-DFAFILE *txtfile=NULL;
-DFAFILE *socfile=NULL;
+DFAFILE *clsfile=NULL; /* Open handle for the class database. */
+DFAFILE *usrfile=NULL; /* Open handle for the character database. */
+DFAFILE *mapfile=NULL; /* Open handle for the room database. */
+DFAFILE *shpfile=NULL; /* Open handle for the shop database. */
+DFAFILE *itmfile=NULL; /* Open handle for the item database. */
+DFAFILE *ownfile=NULL; /* Open handle for the limited-item ownership database. */
+DFAFILE *splfile=NULL; /* Open handle for the spell database. */
+DFAFILE *monfile=NULL; /* Open handle for the known-monster database. */
+DFAFILE *actfile=NULL; /* Open handle for the social-action database. */
+DFAFILE *bnkfile=NULL; /* Open handle for the bank account database. */
+DFAFILE *msgfile=NULL; /* Open handle for the game message database. */
+DFAFILE *gngfile=NULL; /* Open handle for the gang database. */
+DFAFILE *txtfile=NULL; /* Open handle for the text block database. */
+DFAFILE *socfile=NULL; /* Open handle for the social data database. */
 
 unsigned long maxmon=0L;           /* highest monster and item number      */
 unsigned long maxitm=0L; /* Highest item number in the database. */

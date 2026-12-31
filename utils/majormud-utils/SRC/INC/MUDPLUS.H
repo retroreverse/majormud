@@ -14,19 +14,19 @@
 #define DESCAPPROVED 1             /* plusdesc.flags: sysop has approved   */
 
 struct plusdesc {                  /* genbb record "WCCMMPLS_DESC", 960    */
-     char userid[30];
-     char type[25];
-     char text[DESCSIZ];
-     long flags;
-     char spare[100];
+     char userid[30];                   /* +0x000 Character name used as the key */
+     char type[25];                     /* +0x01E Description record type */
+     char text[DESCSIZ];                /* +0x037 Submitted description text */
+     long flags;                        /* +0x358 Approval flags */
+     char spare[100];                   /* +0x35C Reserved bytes */
 };
 
 struct plusreg {                   /* genbb record "WCCMMPLS_REG"          */
-     char userid[30];              /*   first name of the character        */
-     char type[25];
-     SHORT age;                    /*   0=worked out from the time played  */
-     char entry[NREGLINES][REGLINSIZ];
-     long spare;
+     char userid[30];              /* +0x000 first name of the character */
+     char type[25];                     /* +0x01E Registry record type */
+     SHORT age;                    /* DOS +0x037, NT +0x038 0=worked out from the time played */
+     char entry[NREGLINES][REGLINSIZ];  /* DOS +0x039, NT +0x03A Saved lines of the registry */
+     long spare;                        /* DOS +0x29B, NT +0x29C Reserved field */
 };
 
 struct mudaddon {                  /* register_mud_addon() block           */

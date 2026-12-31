@@ -51,11 +51,11 @@ struct player {                    /* WCCUSERS record */
      USHORT basagi;                /*   agility */
      USHORT bascha;                /*   charm */
      USHORT intel;                 /* current stats, same order */
-     USHORT wil;
-     USHORT str;
-     USHORT hea;
-     USHORT agi;
-     USHORT cha;
+     USHORT wil;                        /* +0x0A4 current willpower */
+     USHORT str;                        /* +0x0A6 current strength */
+     USHORT hea;                        /* +0x0A8 current health */
+     USHORT agi;                        /* +0x0AA current agility */
+     USHORT cha;                        /* +0x0AC current charm */
      SHORT maxhp;                  /* maximum hit points */
      SHORT hp;                     /* hit points */
      USHORT maxwgt;                /* carrying capacity */
@@ -199,8 +199,8 @@ struct player {                    /* WCCUSERS record */
 #define RF_GANGHOUSE 0x40          /* room.flags: gang house               */
 
 struct roomkey {                   /* WCCMP001 key 0 */
-     long mapnum;
-     long roomnum;
+     long mapnum;                       /* +0x000 Map number in the room key */
+     long roomnum;                      /* +0x004 Room number within the map */
 };
 
 struct room {                      /* WCCMP001 record and cache slot */
@@ -214,8 +214,8 @@ struct room {                      /* WCCMP001 record and cache slot */
      USHORT exittypes[NDIRS];      /* exit type (seg39 exittypes) */
      unsigned long exitpar1s[NDIRS];/* exit parameters; meaning */
      SHORT exitpar2s[NDIRS];       /*   depends on the exit type */
-     long exitpar3s[NDIRS];
-     long exitpar4s[NDIRS];
+     long exitpar3s[NDIRS];             /* +0x3B0 Third parameter for each directional exit */
+     long exitpar4s[NDIRS];             /* +0x3D8 Fourth parameter for each directional exit */
      unsigned long monsters[NROOMMONS];/* active monsters here */
      USHORT type;                  /* room type (seg39 roomtypes) */
      long shopnum;                 /* shop/bank/trainer, 0 = none */
@@ -230,15 +230,15 @@ struct room {                      /* WCCMP001 record and cache slot */
      long hiditems[NHIDITEMS];     /* hidden items */
      SHORT hiduses[NHIDITEMS];     /* uses of each hidden item */
      unsigned long runic;          /* coins lying here */
-     unsigned long platinum;
-     unsigned long gold;
-     unsigned long silver;
-     unsigned long copper;
+     unsigned long platinum;            /* DOS +0x530, NT +0x538 Platinum coins on the visible floor */
+     unsigned long gold;                /* DOS +0x534, NT +0x53C Gold coins on the visible floor */
+     unsigned long silver;              /* DOS +0x538, NT +0x540 Silver coins on the visible floor */
+     unsigned long copper;              /* DOS +0x53C, NT +0x544 Copper coins on the visible floor */
      unsigned long hidrunic;       /* hidden coins */
-     unsigned long hidplatinum;
-     unsigned long hidgold;
-     unsigned long hidsilver;
-     unsigned long hidcopper;
+     unsigned long hidplatinum;         /* DOS +0x544, NT +0x54C Platinum coins hidden in the room */
+     unsigned long hidgold;             /* DOS +0x548, NT +0x550 Gold coins hidden in the room */
+     unsigned long hidsilver;           /* DOS +0x54C, NT +0x554 Silver coins hidden in the room */
+     unsigned long hidcopper;           /* DOS +0x550, NT +0x558 Copper coins hidden in the room */
      unsigned char maxmonsters;    /* most monsters generated here */
      SHORT sparegen;               /* copied by the update only */
      USHORT mongroup;              /* monster group */
@@ -284,8 +284,8 @@ struct item {                      /* WCCITEMS record */
      USHORT cost;                  /* price in 'currency' units */
      USHORT classes[10];           /* classes allowed, all 0 = any */
      SHORT spareattr1;             /* copied by the update only */
-     SHORT spareattr2;
-     SHORT spareattr3;
+     SHORT spareattr2;                  /* +0x33A Reserved legacy field */
+     SHORT spareattr3;                  /* +0x33C Reserved legacy field */
      USHORT mindmg;                /* weapon damage, minimum */
      USHORT maxdmg;                /* weapon damage, maximum */
      USHORT ac;                    /* armour class */
@@ -299,8 +299,8 @@ struct item {                      /* WCCITEMS record */
      SHORT gettable;               /* may be picked up */
      SHORT strreq;                 /* strength required */
      long sparelong1;              /* copied by the update only */
-     long sparelong2;
-     SHORT spareattr4;
+     long sparelong2;                   /* DOS +0x3A5, NT +0x3A8 Reserved legacy field */
+     SHORT spareattr4;                  /* DOS +0x3A9, NT +0x3AC Reserved legacy field */
      long cash[NCURRENCY];         /* containers: coins on OPEN */
      long spareitems[4];           /* copied by the update only */
      SHORT spareuses[4];           /* copied by the update only */
@@ -313,8 +313,8 @@ struct item {                      /* WCCITEMS record */
      long textnum;                 /* WCCTEXT after the description */
      long destroymsg;              /* WCCMSG when charges run out */
      long sparemsg1;               /* copied by the update only */
-     long sparemsg2;
-     long sparemsg3;
+     long sparemsg2;                    /* DOS +0x418, NT +0x420 Reserved legacy field */
+     long sparemsg3;                    /* DOS +0x41C, NT +0x424 Reserved legacy field */
      char nodrop;                  /* may not be dropped/given */
      unsigned char currency;       /* cost currency (CUR_ code) */
      char retain;                  /* kept when charges run out */
@@ -504,12 +504,12 @@ struct spell {                     /* WCCSPELS record */
      long msgnum;                  /* WCCMSG cast texts */
      SHORT mana;                   /* mana / kai cost */
      char maxinc;                  /* maxval += maxinc*level/maxlvls */
-     char maxlvls;
+     char maxlvls;                      /* DOS +0x0EE, NT +0x0F3 Caster level interval for maximum effect */
      SHORT magelvl;                /* magery level required */
      char mininc;                  /* minval += mininc*level/minlvls */
-     char minlvls;
+     char minlvls;                      /* DOS +0x0F2, NT +0x0F7 Caster level interval for minimum effect */
      char durinc;                  /* dur. += level/durlvls*durinc */
-     char durlvls;
+     char durlvls;                      /* DOS +0x0F4, NT +0x0F9 Caster level interval for duration */
      char shortnm[6];              /* command name, e.g. "mmis" */
      char modified;                /* cache slot modified */
      char sparechar;               /* never referenced */
@@ -541,11 +541,11 @@ struct race {                      /* WCCRACE record */
      USHORT number;                /* race number (key 0) */
      char name[30];                /* race name */
      SHORT minint;                 /* minimum stats */
-     SHORT minwil;
-     SHORT minstr;
-     SHORT minhea;
-     SHORT minagi;
-     SHORT mincha;
+     SHORT minwil;                      /* +0x022 Minimum willpower for this race */
+     SHORT minstr;                      /* +0x024 Minimum strength for this race */
+     SHORT minhea;                      /* +0x026 Minimum health for this race */
+     SHORT minagi;                      /* +0x028 Minimum agility for this race */
+     SHORT mincha;                      /* +0x02A Minimum charm for this race */
      SHORT hpbonus;                /* max HP += level * hpbonus */
      USHORT maxenergy;             /* report only */
      USHORT restored;              /* report only */
@@ -557,11 +557,11 @@ struct race {                      /* WCCRACE record */
      char modified;                /* cache slot modified */
      char sparechar;               /* never referenced */
      SHORT maxint;                 /* maximum stats */
-     SHORT maxwil;
-     SHORT maxstr;
-     SHORT maxhea;
-     SHORT maxagi;
-     SHORT maxcha;
+     SHORT maxwil;                      /* +0x068 Maximum willpower for this race */
+     SHORT maxstr;                      /* +0x06A Maximum strength for this race */
+     SHORT maxhea;                      /* +0x06C Maximum health for this race */
+     SHORT maxagi;                      /* +0x06E Maximum agility for this race */
+     SHORT maxcha;                      /* +0x070 Maximum charm for this race */
      char spareblk[12];            /* never referenced */
 };
 
