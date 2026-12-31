@@ -156,6 +156,7 @@ static int addonnum;               /* our add-on number in the game        */
      prfmsg(REGPMPT);                                                       \
      outprf(usrnum)
 
+/* Detect a TCPLIB sub-BBS from its configured SUBBBS setting. */
 static void
 check_subbbs(void)                 /* are we on a TCPLIB sub-BBS?          */
 {
@@ -169,6 +170,7 @@ check_subbbs(void)                 /* are we on a TCPLIB sub-BBS?          */
      }
 }
 
+/* Pause line handling on the TCPLIB sub-BBS while Plus owns the input. */
 static void
 pause_subbbs(int unum)             /* hold the sub-BBS's line handling     */
 {
@@ -178,6 +180,7 @@ pause_subbbs(int unum)             /* hold the sub-BBS's line handling     */
      }
 }
 
+/* Return line handling to the TCPLIB sub-BBS. */
 static void
 resume_subbbs(int unum)            /* give the line back to the sub-BBS    */
 {
@@ -187,6 +190,7 @@ resume_subbbs(int unum)            /* give the line back to the sub-BBS    */
      }
 }
 
+/* Mark a submitted character description as approved. */
 static char
 approve_description(char *userid,int unum)
 {
@@ -240,6 +244,7 @@ user_description(int unum)         /* description of the user on a channel */
      return(load_description(acc->userid,unum));
 }
 
+/* Remove a submitted character description. */
 static void
 delete_description(char *userid,int unum)
 {
@@ -254,6 +259,7 @@ delete_description(char *userid,int unum)
      dfaRstBlk();
 }
 
+/* Charge the configured price for editing a character description. */
 static char
 charge_for_description(int unum,struct pubuser *info)
 {
@@ -311,6 +317,7 @@ charge_for_description(int unum,struct pubuser *info)
      return(TRUE);
 }
 
+/* Handle the completion of a description editing session. */
 static GBOOL
 end_edit_description(GBOOL quit)   /* editor is done with a description    */
 {
@@ -386,6 +393,7 @@ end_edit_description(GBOOL quit)   /* editor is done with a description    */
      return(1);
 }
 
+/* Start the editor for the current character's description. */
 static void
 edit_description(int unum)         /* start the editor                     */
 {
@@ -400,6 +408,7 @@ edit_description(int unum)         /* start the editor                     */
      (*bgnedt)(size,vdaoff(unum),0,NULL,end_edit_description,ED_FIXTOP);
 }
 
+/* Reload the MajorMUD Plus module options. */
 void EXPORT
 reload__wccmmpls(void)             /* read the options                     */
 {
@@ -438,6 +447,7 @@ reload__wccmmpls(void)             /* read the options                     */
      reload_ini_settings();
 }
 
+/* Read Plus settings from the MajorMUD INI file. */
 void EXPORT
 reload_ini_settings(void)          /* settings in the game's INI file      */
 {
@@ -459,6 +469,7 @@ reload_ini_settings(void)          /* settings in the game's INI file      */
      }
 }
 
+/* Handle the global command for looking up a character registry. */
 int EXPORT
 majormud_plus_globals(void)        /* global command: look up a registry   */
 {
@@ -470,6 +481,7 @@ majormud_plus_globals(void)        /* global command: look up a registry   */
      return(0);
 }
 
+/* Initialize the Plus module, its data files and its BBS callbacks. */
 void EXPORT
 init__wccmmpls(void)               /* module start-up                      */
 {
@@ -509,12 +521,14 @@ init__wccmmpls(void)               /* module start-up                      */
      check_subbbs();
 }
 
+/* Initialize Plus session state for a caller at logon. */
 static int
 plus_lonrou(void)                  /* user logs on                         */
 {
      return(0);
 }
 
+/* Remove the saved registry record for a character. */
 static void
 delete_registry(char *userid)
 {
@@ -559,6 +573,7 @@ load_registry(int unum)            /* read into the user's VDA             */
      return(NULL);
 }
 
+/* Write the registry currently held in the channel's volatile data. */
 static void
 save_registry(int unum)            /* write what is in the user's VDA      */
 {
@@ -576,6 +591,7 @@ save_registry(int unum)            /* write what is in the user's VDA      */
      dfaRstBlk();
 }
 
+/* Print the lines of a character's registry. */
 static void
 show_registry(struct plusreg *reg,int numbered) /* lines of a registry     */
 {
@@ -676,6 +692,7 @@ show_registry(struct plusreg *reg,int numbered) /* lines of a registry     */
      rstmbk();
 }
 
+/* Display a character's details and registry together. */
 static void
 show_user_registry(char *name)     /* details and registry of a character  */
 {
@@ -700,6 +717,7 @@ show_user_registry(char *name)     /* details and registry of a character  */
      rstmbk();
 }
 
+/* Prompt the caller to choose a line of the registry to edit. */
 static void
 start_registry_edit(void)
 {
@@ -714,6 +732,7 @@ start_registry_edit(void)
      rstmbk();
 }
 
+/* Handle the selection of a registry line to edit. */
 static void
 choose_registry_line(void)         /* answer to "which line?"              */
 {
@@ -750,6 +769,7 @@ choose_registry_line(void)         /* answer to "which line?"              */
      rstmbk();
 }
 
+/* Accept the replacement text for the selected registry line. */
 static void
 set_registry_line(void)            /* new text for a line has been entered */
 {
@@ -807,6 +827,7 @@ set_registry_line(void)            /* new text for a line has been entered */
      rstmbk();
 }
 
+/* Initialize the listing of saved registries. */
 static void
 begin_listing_registries(char letter)
 {
@@ -834,6 +855,7 @@ begin_listing_registries(char letter)
      dfaRstBlk();
 }
 
+/* Begin listing descriptions awaiting approval. */
 void EXPORT
 begin_listing_outstanding_descriptions(void) /* those not approved yet     */
 {
@@ -862,6 +884,7 @@ begin_listing_outstanding_descriptions(void) /* those not approved yet     */
      dfaRstBlk();
 }
 
+/* Deduct the charge for an extra life. */
 char EXPORT
 charge_user_to_buy_life(int unum,struct pubuser *info)
 {
@@ -918,6 +941,7 @@ charge_user_to_buy_life(int unum,struct pubuser *info)
      return(TRUE);
 }
 
+/* Apply the purchase of an extra life to the character. */
 void EXPORT
 add_life_to_user(int unum)         /* sell a life                          */
 {
@@ -945,6 +969,7 @@ add_life_to_user(int unum)         /* sell a life                          */
      rstmbk();
 }
 
+/* Dispatch a line of input for the current Plus state. */
 GBOOL EXPORT
 ljnmmpls_sttrou(void)              /* a line of input                      */
 {
@@ -1320,6 +1345,7 @@ ljnmmpls_sttrou(void)              /* a line of input                      */
      return(1);
 }
 
+/* Send the next line of a listing when the channel is ready. */
 void EXPORT
 ljnmmpls_stsrou(void)              /* status input: next line of a list    */
 {
@@ -1427,6 +1453,7 @@ ljnmmpls_stsrou(void)              /* status input: next line of a list    */
      }
 }
 
+/* Handle an injected message during a Plus session. */
 GBOOL EXPORT
 ljnmmpls_injrou(void)              /* message from somebody else           */
 {
@@ -1436,28 +1463,33 @@ ljnmmpls_injrou(void)              /* message from somebody else           */
      return(1);
 }
 
+/* Allow normal logoff through the Plus callback. */
 static GBOOL
 plus_lofrou(void)                  /* user logs off                        */
 {
      return(0);
 }
 
+/* Provide the empty Plus callback for a lost connection. */
 static void
 plus_huprou(void)                  /* user has hung up                     */
 {
 }
 
+/* Provide the empty Plus callback for midnight cleanup. */
 static void
 plus_mcurou(void)                  /* midnight cleanup                     */
 {
 }
 
+/* Clean up Plus records when the BBS deletes an account. */
 static void
 plus_dlarou(char *userid)          /* account is deleted                   */
 {
      delete_description(userid,0);
 }
 
+/* Check the module's registration status for this BBS. */
 static char
 is_activated(char *code)           /* is this the code for this BBS?       */
 {
@@ -1470,6 +1502,7 @@ is_activated(char *code)           /* is this the code for this BBS?       */
      return(FALSE);
 }
 
+/* Close Plus resources when the BBS stops. */
 static void
 plus_finrou(void)                  /* shutdown                             */
 {
@@ -1478,12 +1511,14 @@ plus_finrou(void)                  /* shutdown                             */
      }
 }
 
+/* Add the Plus menu option to the main game menu. */
 void EXPORT
 plus_menu_display(void)            /* hook: our line of the game's menu    */
 {
      prf("\x1b[1;30m[\x1b[37m*\x1b[30m] . \x1b[0mMajorMUD Plus Extensions\r\r");
 }
 
+/* Handle the Plus selection from the main game menu. */
 int EXPORT
 plus_menu_command(void)            /* hook: input at the game's menu       */
 {
@@ -1500,6 +1535,7 @@ plus_menu_command(void)            /* hook: input at the game's menu       */
      return(0);
 }
 
+/* Supply the saved description when another player looks at the character. */
 int EXPORT
 plus_user_description(int unum)    /* hook: somebody looks at a player     */
 {

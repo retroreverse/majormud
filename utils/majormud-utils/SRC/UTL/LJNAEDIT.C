@@ -17,6 +17,7 @@ void show_action(struct action *action,int plain);
 void edit_action(struct action *action,int plain);
 void action_help(void);
 
+/* Initialize an empty social-action record. */
 void
 clear_action(                      /* make an empty action record          */
 struct action *action)
@@ -38,6 +39,7 @@ struct action *action)
      action->spareblk[0]='\0';
 }
 
+/* Display the editable fields of a social action. */
 void
 show_action(                       /* fill the screen                      */
 struct action *action,
@@ -67,6 +69,7 @@ int plain)                         /*   without the "Yes"/"No" field       */
      prat(2,21,"%-74.74s",action->texts[10]);
 }
 
+/* Collect input for the editable fields of an action. */
 void
 edit_action(                       /* input fields for all of an action    */
 struct action *action,
@@ -118,6 +121,7 @@ int plain)
      }
 }
 
+/* Show the percent substitutions allowed in action text. */
 void
 action_help(void)                  /* explain the %-codes                  */
 {
@@ -140,6 +144,7 @@ action_help(void)                  /* explain the %-codes                  */
      getch();
 }
 
+/* Run the utility's editor for the social-action database. */
 void
 edit_actions(                      /* the editor                           */
 int plain)

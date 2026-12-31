@@ -21,27 +21,27 @@
 #define NRUNES 17                  /* places where a contest puts runes    */
 
 struct owner {                     /* one more copy of a limited item      */
-     struct itemown rec;
-     struct owner *next;
+     struct itemown rec; /* Database record for one owned copy. */
+     struct owner *next; /* Next copy of the same item. */
 };
 
 struct limited {                   /* a limited item                       */
-     long number;
-     int limit;
-     struct owner *owners;
-     struct limited *next;
+     long number; /* Item definition number. */
+     int limit; /* Maximum number of copies. */
+     struct owner *owners; /* Copies found during the scan. */
+     struct limited *next; /* Next limited item in the list. */
 };
 
 struct genrec {                    /* start of a BBSGEN.DAT record         */
-     char userid[30];
-     char name[30];
+     char userid[30]; /* +0x00 Account key in BBSGEN.DAT. */
+     char name[30]; /* +0x1E Account name in the record prefix. */
 };
 
 struct contest {                   /* where a contest places its runes     */
-     long mapnum;
-     long loroom;
-     long hiroom;
-     int count;
+     long mapnum; /* Map that receives the runes. */
+     long loroom; /* First eligible room number. */
+     long hiroom; /* Last eligible room number. */
+     int count; /* Number of runes to place in this room range. */
 };
 
 DFAFILE *racfile=NULL;             /* the data files                       */
@@ -61,15 +61,15 @@ DFAFILE *txtfile=NULL;
 DFAFILE *socfile=NULL;
 
 unsigned long maxmon=0L;           /* highest monster and item number      */
-unsigned long maxitm=0L;
+unsigned long maxitm=0L; /* Highest item number in the database. */
 char release=FALSE;                /* preparing the files of a release?    */
 struct monster *curmon=NULL;       /* the record that is in memory         */
-struct item *curitm=NULL;
-struct shop *curshp=NULL;
+struct item *curitm=NULL; /* Item definition currently in memory. */
+struct shop *curshp=NULL; /* Shop record currently in memory. */
 struct limited *limhead=NULL;      /* list of the limited items            */
 long nextid=1L;                    /* id for the next owner record         */
 
-struct contest runes[]={
+struct contest runes[]={ /* Room ranges and quantities for the contests. */
      {  1L, 547L, 815L,1},
      {  1L, 869L,1009L,1},
      {  1L,1451L,1633L,1},
@@ -120,6 +120,7 @@ void contest_menu(void);
 void make_files(void);
 void sweep_coins(void);
 
+/* Return a random number from the lower bound up to the exclusive upper bound. */
 long
 random_between(                    /* random number, lo <= n < hi          */
 long lo,
@@ -140,6 +141,7 @@ long hi)
      return(n);
 }
 
+/* Return the highest known-monster record number. */
 long
 last_monster(void)                 /* highest known monster number         */
 {
@@ -155,6 +157,7 @@ last_monster(void)                 /* highest known monster number         */
      return(number);
 }
 
+/* Return the highest item record number. */
 long
 last_item(void)                    /* highest item number                  */
 {
@@ -284,6 +287,7 @@ long number)
      }
 }
 
+/* Track an item definition and its allowed number of copies. */
 void
 add_limited(                       /* add an item to the limited list      */
 long number,
@@ -305,6 +309,7 @@ int limit)
      }
 }
 
+/* Record a character as the owner of a limited item. */
 void
 add_user_item(                     /* a character has a limited item       */
 long number,
@@ -337,6 +342,7 @@ char *userid)
      }
 }
 
+/* Record a limited item found in a room. */
 char
 add_room_item(                     /* a room has an item; FALSE if that is */
 long number,                       /*   one more than its limit allows     */
@@ -373,6 +379,7 @@ struct room *room)
      return(TRUE);
 }
 
+/* Check whether the item is in the limited-item list. */
 char
 is_limited(                        /* is it a limited item?                */
 long number)
@@ -387,6 +394,7 @@ long number)
      return(FALSE);
 }
 
+/* Write the limited-item ownership records to WCCITOWN.DAT. */
 void
 save_limited(void)                 /* write the list to WCCITOWN.DAT       */
 {
@@ -433,11 +441,13 @@ save_limited(void)                 /* write the list to WCCITOWN.DAT       */
      }
 }
 
+/* Provide a callback for an operation that needs no work. */
 void
 do_nothing(int unused)
 {
 }
 
+/* Copy a file and report whether the copy succeeded. */
 char
 copy_file(                         /* copy a file; FALSE if it cannot      */
 char *from,
@@ -463,6 +473,7 @@ char *to)
      return(TRUE);
 }
 
+/* Rebuild the data files used by the recovery operation. */
 void
 recover_files(void)                /* the recovery itself                  */
 {
@@ -816,6 +827,7 @@ recover_files(void)                /* the recovery itself                  */
      dfaRstBlk();
 }
 
+/* Invoke database recovery when requested or required. */
 void
 recover(                           /* recover the data files               */
 int ifneeded)                      /*   only if the last run was cut off?  */
@@ -839,6 +851,7 @@ int ifneeded)                      /*   only if the last run was cut off?  */
      }
 }
 
+/* Restore the spell slots in one character record. */
 void
 fix_user(                          /* give a character all spell slots     */
 char *userid)
@@ -864,6 +877,7 @@ char *userid)
      dfaRstBlk();
 }
 
+/* Remove coins and items from the selected rooms. */
 void
 clear_rooms(                       /* remove coins and items from rooms    */
 int all)                           /*   of gang houses, too?               */
@@ -992,6 +1006,7 @@ int all)                           /*   of gang houses, too?               */
      get_item(0L);
 }
 
+/* Merge characters, bank accounts and gangs from another database directory. */
 void
 merge_files(                       /* add the characters, bank accounts    */
 char *todir,                       /*   and gangs of one directory to      */
@@ -1092,6 +1107,7 @@ char *fromdir)                     /*   those of another                   */
      }
 }
 
+/* Restore a single character record from another data file. */
 void
 restore_user(                      /* copy one character from another file */
 char *name,
@@ -1151,6 +1167,7 @@ char *userid)
      }
 }
 
+/* Remove MajorMUD Plus descriptions and registries. */
 void
 clear_plus_data(void)              /* remove the descriptions and registry */
 {                                  /*   entries of MajorMUD Plus           */
@@ -1183,6 +1200,7 @@ clear_plus_data(void)              /* remove the descriptions and registry */
      dfaClose(genfile);
 }
 
+/* Place a contest rune inside the selected range of rooms. */
 char
 place_rune(                        /* put a rune into a room               */
 long mapnum,
@@ -1224,6 +1242,7 @@ char hidden)
      return(FALSE);
 }
 
+/* Distribute the runes used by the contest. */
 void
 start_contest(                     /* place the runes of a contest         */
 char hidden)                       /*   hidden or visible, 2 = ask         */
@@ -1304,6 +1323,7 @@ char hidden)                       /*   hidden or visible, 2 = ask         */
      fclose(res);
 }
 
+/* Remove the contest runes from the map. */
 void
 finish_contest(void)               /* collect the runes again              */
 {
@@ -1390,6 +1410,7 @@ finish_contest(void)               /* collect the runes again              */
      unlink("wcccntst.flg");
 }
 
+/* List the rooms that currently contain contest runes. */
 void
 contest_status(void)               /* list where the runes are             */
 {
@@ -1453,6 +1474,7 @@ contest_status(void)               /* list where the runes are             */
      fclose(fp);
 }
 
+/* Run the menu for configuring and inspecting rune contests. */
 void
 contest_menu(void)                 /* menu for the contests                */
 {
@@ -1509,6 +1531,7 @@ contest_menu(void)                 /* menu for the contests                */
      }
 }
 
+/* Create missing data files from the empty database templates. */
 void
 make_files(void)                   /* make missing files from the empty    */
 {                                  /*   .VIR ones                          */
@@ -1542,6 +1565,7 @@ make_files(void)                   /* make missing files from the empty    */
      }
 }
 
+/* Remove small quantities of coins left in rooms. */
 void
 sweep_coins(void)                  /* remove small change from the rooms   */
 {                                  /*   as WCCMMUD.MSG's options say       */
@@ -1605,6 +1629,7 @@ sweep_coins(void)                  /* remove small change from the rooms   */
      clsmsg(mb);
 }
 
+/* Initialize the utility and dispatch the requested maintenance operation. */
 int
 main(
 int argc,

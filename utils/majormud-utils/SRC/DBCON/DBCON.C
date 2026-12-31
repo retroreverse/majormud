@@ -70,6 +70,7 @@ int fix_map(void);
 int fix_room(struct oldroom *old);
 void compare_map(void);
 
+/* Compare fields from a converted room with their legacy values. */
 int
 check_room(int recno)              /* compare a converted room              */
 {
@@ -137,6 +138,7 @@ check_room(int recno)              /* compare a converted room              */
      return(same);
 }
 
+/* Compare an active monster record before and after conversion. */
 int
 check_actmon(int recno)            /* compare a converted active monster    */
 {
@@ -211,6 +213,7 @@ check_actmon(int recno)            /* compare a converted active monster    */
      return(same);
 }
 
+/* Compare a converted item record with the old record. */
 int
 check_item(int recno)              /* compare a converted item              */
 {
@@ -289,6 +292,7 @@ check_item(int recno)              /* compare a converted item              */
      return(same);
 }
 
+/* Compare the cave bear record before and after conversion. */
 int
 check_monster(int total)           /* compare the converted cave bear       */
 {
@@ -362,6 +366,7 @@ check_monster(int total)           /* compare the converted cave bear       */
      return(same);
 }
 
+/* Compare a converted character with the legacy record. */
 int
 check_player(int recno)            /* compare a converted character         */
 {
@@ -427,6 +432,7 @@ check_player(int recno)            /* compare a converted character         */
      return(same);
 }
 
+/* Dispatch the requested MajorMUD database conversion or inspection. */
 void
 main(int argc,char *argv[])
 {
@@ -451,6 +457,7 @@ main(int argc,char *argv[])
      }
 }
 
+/* Print old and new record sizes for the conversion tools. */
 void
 show_sizes(void)                   /* record sizes                          */
 {
@@ -464,6 +471,7 @@ show_sizes(void)                   /* record sizes                          */
      fprintf(stderr,"Update: %d\n",sizeof(struct updrec));
 }
 
+/* Write the item catalog to a text file. */
 void
 list_items(void)                   /* write the items to a text file        */
 {
@@ -497,6 +505,7 @@ list_items(void)                   /* write the items to a text file        */
      dfaClose(file);
 }
 
+/* Recalculate and split the experience fields of the character records. */
 void
 restructure_exp(void)              /* split up experience of all characters */
 {
@@ -539,6 +548,7 @@ restructure_exp(void)              /* split up experience of all characters */
      }
 }
 
+/* Apply gang-house room updates from the test database. */
 void
 update_rooms(void)                 /* gang houses from the test version     */
 {
@@ -687,6 +697,7 @@ update_rooms(void)                 /* gang houses from the test version     */
      fprintf(stderr,"\n");
 }
 
+/* Print the characters in the converted database. */
 void
 show_new_players(void)             /* show the converted characters         */
 {
@@ -713,6 +724,7 @@ show_new_players(void)             /* show the converted characters         */
      }
 }
 
+/* Print the character records from the edited database. */
 void
 show_edited_players(void)          /* show the edited characters            */
 {
@@ -739,6 +751,7 @@ show_edited_players(void)          /* show the edited characters            */
      }
 }
 
+/* Scan the text database for duplicate blocks. */
 void
 check_textblks(void)               /* look for duplicate text blocks        */
 {
@@ -782,6 +795,7 @@ check_textblks(void)               /* look for duplicate text blocks        */
      galfree(rec);
 }
 
+/* Print the monsters associated with one room. */
 void
 show_room(void)                    /* show the monsters of one room         */
 {
@@ -817,6 +831,7 @@ show_room(void)                    /* show the monsters of one room         */
      }
 }
 
+/* Print the record of one known monster. */
 void
 show_monster(void)                 /* show one known monster                */
 {
@@ -854,6 +869,7 @@ show_monster(void)                 /* show one known monster                */
      }
 }
 
+/* Count the limited items held by the characters. */
 void
 count_limited_items(void)          /* limited items the characters have     */
 {
@@ -931,6 +947,7 @@ count_limited_items(void)          /* limited items the characters have     */
      dfaClose(usrfile);
 }
 
+/* Convert the records in WCCTEXT.DAT to the new text format. */
 void
 convert_textblks(void)             /* WCCTEXT.DAT                           */
 {
@@ -989,6 +1006,7 @@ convert_textblks(void)             /* WCCTEXT.DAT                           */
      galfree(new);
 }
 
+/* Convert the room records from WCCMP001.DAT. */
 void
 convert_rooms(void)                /* WCCMP001.DAT                          */
 {
@@ -1136,11 +1154,13 @@ convert_rooms(void)                /* WCCMP001.DAT                          */
      fprintf(stderr,"\n");
 }
 
+/* Leave the active-monster database outside the conversion. */
 void
 convert_actmons(void)              /* WCCACMSR.DAT is not converted         */
 {
 }
 
+/* Convert the item definitions from WCCITEMS.DAT. */
 void
 convert_items(void)                /* WCCITEMS.DAT                          */
 {
@@ -1278,6 +1298,7 @@ convert_items(void)                /* WCCITEMS.DAT                          */
      fprintf(stderr,"\n");
 }
 
+/* Convert the known-monster records from WCCKNMSR.DAT. */
 void
 convert_monsters(void)             /* WCCKNMSR.DAT                          */
 {
@@ -1424,6 +1445,7 @@ convert_monsters(void)             /* WCCKNMSR.DAT                          */
      fprintf(stderr,"\n");
 }
 
+/* Convert all level-one monster records. */
 void
 convert_monsters_level_1(void)     /* the same, but all of level 1          */
 {
@@ -1569,6 +1591,7 @@ convert_monsters_level_1(void)     /* the same, but all of level 1          */
      fprintf(stderr,"\n");
 }
 
+/* Convert the characters in WCCUSERS.DAT. */
 void
 convert_players(void)              /* WCCUSERS.DAT                          */
 {
@@ -1817,6 +1840,7 @@ convert_players(void)              /* WCCUSERS.DAT                          */
      fprintf(stderr,"\n");
 }
 
+/* Clear the unused bytes after a string terminator. */
 void
 zero_fill(char *s,int len)         /* clear what follows a string           */
 {
@@ -1827,6 +1851,7 @@ zero_fill(char *s,int len)         /* clear what follows a string           */
      }
 }
 
+/* Convert the old WCCMP002.DAT map into the new map database. */
 void
 convert_map(void)                  /* -r: WCCMP002.DAT to newmp001.dat      */
 {
@@ -1868,6 +1893,7 @@ convert_map(void)                  /* -r: WCCMP002.DAT to newmp001.dat      */
      fprintf(stderr,"New Map File Count: %d\n",total);
 }
 
+/* Copy one old room into the new record layout. */
 int
 convert_room(struct oldroom *old)  /* convert one room                      */
 {
@@ -1968,6 +1994,7 @@ convert_room(struct oldroom *old)  /* convert one room                      */
      return(0);
 }
 
+/* Walk the map database and update each room that needs correction. */
 int
 fix_map(void)                      /* update newmp001.dat room by room      */
 {
@@ -2014,6 +2041,7 @@ fix_map(void)                      /* update newmp001.dat room by room      */
      return(0);
 }
 
+/* Look up and update one converted room. */
 int
 fix_room(struct oldroom *old)      /* look up and update one room           */
 {
@@ -2073,6 +2101,7 @@ fix_room(struct oldroom *old)      /* look up and update one room           */
      return(0);
 }
 
+/* Compare the old map with the converted map database. */
 void
 compare_map(void)                  /* -e: WCCMP002.DAT with newmap_o.dat    */
 {

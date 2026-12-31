@@ -25,6 +25,7 @@ static char spinpos=0;             /* position of the "propeller"          */
 static char filename[40];
 static char *oldscn;               /* the screen at the start              */
 
+/* Save the current text screen before opening another view. */
 void
 push_screen(                       /* save the screen                      */
 int level)
@@ -53,6 +54,7 @@ int level)
 #endif
 }
 
+/* Restore the most recently saved screen. */
 void
 pop_screen(                        /* show the screen saved last           */
 int level)
@@ -112,6 +114,7 @@ long number)
      }
 }
 
+/* Capture the initial screen before the utility draws its interface. */
 void
 save_screen(void)                  /* remember the screen at the start     */
 {
@@ -121,6 +124,7 @@ save_screen(void)                  /* remember the screen at the start     */
      cursiz(0);
 }
 
+/* Restore the initial screen as the utility closes. */
 void
 restore_screen(void)               /* and show it again at the end         */
 {
@@ -131,6 +135,7 @@ restore_screen(void)               /* and show it again at the end         */
      cursiz(1);
 }
 
+/* Advance the progress indicator during a long operation. */
 void
 spin(void)                         /* show that something happens          */
 {
@@ -164,6 +169,7 @@ spin(void)                         /* show that something happens          */
      }
 }
 
+/* Accept unrestricted text from the field editor. */
 GBOOL
 valid_any(                         /* edtval() validator: any text         */
 int c,
@@ -179,6 +185,7 @@ char *s)
      return(1);
 }
 
+/* Accept signed decimal input from the field editor. */
 GBOOL
 valid_number(                      /* edtval() validator: signed number    */
 int c,
@@ -200,6 +207,7 @@ char *s)
      return(0);
 }
 
+/* Edit an integer field that accepts digits. */
 int
 edit_int(                          /* input field for digits only          */
 int x,
@@ -217,6 +225,7 @@ int flags)
      return(rc);
 }
 
+/* Edit a field that allows a signed number. */
 int
 edit_number(                       /* input field for a signed number      */
 int x,
@@ -234,6 +243,7 @@ int flags)
      return(rc);
 }
 
+/* Edit a long integer field. */
 int
 edit_long(                         /* input field for a long number        */
 int x,
@@ -251,6 +261,7 @@ int flags)
      return(rc);
 }
 
+/* Edit a field that accepts a yes or no response. */
 int
 edit_yesno(                        /* input field for Yes or No            */
 int x,                             /*   returns 1, 0, or -1 for Esc        */
@@ -283,6 +294,7 @@ int dflt)
      return(answer);
 }
 
+/* Prompt for confirmation on the bottom line of the screen. */
 int
 ask_yesno(                         /* ask a question in the bottom line    */
 char *prompt,
@@ -298,6 +310,7 @@ int dflt)
      return(answer);
 }
 
+/* Read the character and attribute at a screen coordinate. */
 void
 read_screen(                       /* character and attribute at x,y       */
 int x,
@@ -314,6 +327,7 @@ char *attr)
 #endif
 }
 
+/* Display up to three lines and wait for a key. */
 void
 message_box(                       /* show up to three lines, wait for key */
 char *line1,
@@ -338,6 +352,7 @@ char *line3)
      pop_screen(1);
 }
 
+/* Clear space for a choice list. */
 void
 draw_box(                          /* clear an area for choowd()           */
 int x1,
@@ -403,6 +418,7 @@ char *dflt)
      return(filename);
 }
 
+/* Show the available gang-house cleanup operations. */
 void
 gang_house_menu(void)              /* menu for the gang house cleanup      */
 {
@@ -573,6 +589,7 @@ gang_house_menu(void)              /* menu for the gang house cleanup      */
      }
 }
 
+/* Remove gang-house keys and deeds from character inventories. */
 void
 clean_house_users(                 /* take a gang house's keys (and deeds) */
 SHORT house,                         /*   from all characters                */
@@ -681,6 +698,7 @@ char closing)                      /*   the house is being shut down?      */
      return;
 }
 
+/* Remove gang-house items from room floors. */
 void
 clean_house_floors(                /* take a gang house's items from the   */
 SHORT house,                         /*   floor of its rooms and, when it is */
@@ -819,6 +837,7 @@ char closing)                      /*   shut down, of all others           */
      load_item(0L);
 }
 
+/* Clear stock in shops belonging to a gang house. */
 void
 clean_house_shops(                 /* empty the shops of a gang house      */
 SHORT house)
@@ -899,6 +918,7 @@ SHORT house)
      get_room(0L,0L);
 }
 
+/* Look up the value of an ability on an item. */
 int
 item_ability(                      /* value of an item's ability           */
 int ability,
@@ -921,6 +941,7 @@ struct item *item)                 /*   the item                           */
      return(0);
 }
 
+/* Check whether an item carries the requested ability. */
 char
 item_has_ability(                  /* does an item have an ability?        */
 int ability,
@@ -945,6 +966,7 @@ struct item *item)
 
 static FILE *logfp=NULL;           /* WCCMMUTL.LOG                         */
 
+/* Open the utility log for appending. */
 void
 open_log(void)                     /* start appending to the log           */
 {
@@ -957,6 +979,7 @@ open_log(void)                     /* start appending to the log           */
      logfp=fopen(name,"at");
 }
 
+/* Close the utility log after writing. */
 void
 close_log(void)
 {
@@ -969,6 +992,7 @@ close_log(void)
 static char spare[800];            /* never referenced                     */
 static char logbuf[500];
 
+/* Append a formatted line to the utility log. */
 void
 MMULog(                         /* add a line to the log                */
 char *fmt,
