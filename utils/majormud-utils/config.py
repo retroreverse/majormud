@@ -4,7 +4,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SRC, OBJ, OUT, REF, PREFIX = (HERE / n for n in ('SRC', 'obj', 'out', 'ref', '.wine'))
-DEDOS = Path(os.environ.get('DEDOS', Path.home().joinpath('agent/dedos')))
+DEDOS = Path(os.environ.get('DEDOS', Path(os.environ.get('RETRO_WORKSPACE', '.'))))
 RESEARCH = DEDOS / 'research'
 
 # Read-only inputs.  NT: Borland C++ 5.0 and the Worldgroup 3.00 developer's kit.
@@ -25,7 +25,7 @@ MOUNTS = {
     'l': WG2 / 'toolchain/WG20DLIB',                         # Worldgroup libraries
 }
 
-SOFTWARE = Path(os.environ.get('WORLDGROUP_ARCHIVES', '/home/retroreverse/Claude/ibw/bbs/software/MAJORBBS-WORLDGROUP'))
+SOFTWARE = Path(os.environ.get('WORLDGROUP_ARCHIVES', os.path.join(os.environ.get('RETRO_WORKSPACE', '.'), 'software/MAJORBBS-WORLDGROUP')))
 WG101_ZIP = SOFTWARE / '4 Source Code & Development/Worldgroup/Worldgroup 1.01 DOS Dev Kit.zip'
 WG101_INNER, WG101_LIB = 'GALDSRC.ZIP', 'DLIB/LGCOMM.LIB'    # the DOS programs' library, and SRC/*.H
 

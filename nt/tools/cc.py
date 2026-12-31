@@ -3,7 +3,7 @@ import os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
-DEDOS = Path.home().joinpath('agent/dedos')
+DEDOS = Path(os.environ.get('RETRO_WORKSPACE', '.'))
 BC = DEDOS / 'research/nt-gsbl/toolchain/BC50'
 BCINC = DEDOS / 'research/dos-ico/toolchain/BC50/INCLUDE'
 FLAGS = '-c -w-par -w-sig -w-pro -3 -a8 -WM -D_RTLDLL -DGCWINNT -d -K -k- -N- -Ob -Oe -Ot -Ol -Oc -Z -Om'.split()

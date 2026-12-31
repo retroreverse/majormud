@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SRC = HERE.parent / 'src'
 WORK = HERE / 'obj'
-DEDOS = Path.home().joinpath('agent/dedos')
+DEDOS = Path(os.environ.get('RETRO_WORKSPACE', '.'))
 
 MOUNTS = {
     'b': DEDOS / 'research/dos-ico/toolchain/BC45',
