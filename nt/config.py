@@ -16,9 +16,7 @@ C0D32, CW32MTI = BC5_AUG / 'LIB/C0D32.OBJ', BC5_AUG / 'LIB/CW32MTI.LIB'
 BC5_INC = Path(os.environ.get('BC50_INC', DEDOS / 'research/dos-ico/toolchain/BC50/INCLUDE'))
 FAKETIME_LIB = Path(os.environ.get(
     'FAKETIME_LIB', DEDOS / 'research/elwynor-rebuilds/ezedmpst/classic/EZEDMPST/libfaketime.so.1'))
-ARCHIVE = Path(os.environ.get(
-    'MAJORMUD_RAR', '/home/retroreverse/Claude/ibw/bbs/software/MAJORBBS-WORLDGROUP/2 Modules/Games/MajorMUD/'
-    'MajorMUD - WCCMMUD 1.11p-WG3NT NT.rar'))
+ARCHIVE = Path(os.environ.get('MAJORMUD_RAR', str(HERE / 'MajorMUD-1.11p-NT.rar')))
 CABINET, MEMBER = 'WCCNT8PJ/WCCMMUD.Z', 'wccmmud.dll'       # InstallShield 3 archive inside the RAR
 REFERENCE = REF / MEMBER
 TARGET_SHA256 = '5a99e7c34cf9cf58dc6e97fc3ef28f1bd83f9bcec15ca59ad08826d2f21d2077'
